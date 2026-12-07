@@ -90,18 +90,14 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
             submitBtn.disabled = true;
 
-            // Mock authentication delay
+            // Authentication delay and redirection to dashboard
             setTimeout(() => {
-                alert(`Welcome back, ${studentId}! Redirecting to your student dashboard...`);
-                
-                // Reset form fields
+                sessionStorage.setItem('medicodeUser', JSON.stringify({ name: studentId.includes('@') ? studentId.split('@')[0] : studentId }));
                 portalForm.reset();
                 submitBtn.innerText = originalBtnText;
                 submitBtn.disabled = false;
-
-                // Example redirection logic:
-                // window.location.href = "dashboard.html";
-            }, 1500);
+                window.location.href = "dashboard.html";
+            }, 1000);
         });
     }
 

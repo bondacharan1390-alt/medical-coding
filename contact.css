@@ -329,6 +329,119 @@ img {
 }
 
 /* ==========================================================================
+   CONTACT STATUS BOX (Success / Error / Loading States)
+   ========================================================================== */
+#contact-status,
+.contact-status {
+    grid-column: span 2;
+    display: none;
+    min-height: 0;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: 8px;
+    padding: 13px 16px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+#contact-status.show,
+.contact-status.show {
+    display: flex;
+    align-items: center;
+    animation: statusFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes statusFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#contact-status.loading,
+.contact-status.loading {
+    border: 1px solid #bae6fd;
+    background: #f0f9ff;
+    color: #0369a1;
+    font-weight: 500;
+}
+
+#contact-status.loading::before,
+.contact-status.loading::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin-right: 10px;
+    border: 2px solid #0284c7;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: contactSpin 0.7s linear infinite;
+}
+
+@keyframes contactSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#contact-status.success,
+.contact-status.success {
+    border: 1px solid #a7d8c1;
+    background: #edf9f2;
+    color: #17663e;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(42, 157, 103, 0.1);
+}
+
+#contact-status.success::before,
+.contact-status.success::before {
+    content: '\2713';
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin-right: 10px;
+    place-items: center;
+    border-radius: 50%;
+    background: #2a9d67;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#contact-status.error,
+.contact-status.error {
+    border: 1px solid #ffc5bd;
+    background: #fff3f1;
+    color: #c44232;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(196, 66, 50, 0.08);
+}
+
+#contact-status.error::before,
+.contact-status.error::before {
+    content: '\2715';
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin-right: 10px;
+    place-items: center;
+    border-radius: 50%;
+    background: #c44232;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
    FOOTER
    ========================================================================== */
 .footer {
@@ -468,7 +581,9 @@ img {
 
     .contact-form input[placeholder="Subject"],
     .contact-form textarea,
-    .contact-form button {
+    .contact-form button,
+    #contact-status,
+    .contact-status {
         grid-column: span 1;
     }
 

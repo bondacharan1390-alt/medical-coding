@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MedCode Student & Professional Dashboard - Track medical coding courses, mock exams, and certificates.">
+    <title>Dashboard | MedCode Healthcare Solutions</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-left">
+                <span><i class="fas fa-phone"></i> +91 8332323815</span>
+                <span><i class="fas fa-envelope"></i> Charan@medicode.com</span>
+                <span><i class="fas fa-clock"></i> Mon - Sat : 9:00 AM - 6:00 PM</span>
+            </div>
+            <div class="top-right">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER NAVIGATION -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h2>Medi<span>Code</span></h2>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="training.html">Training</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="student.html">Student Portal</a></li>
+                    <li><a href="dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                </ul>
+            </nav>
+            <div class="user-profile-head">
+                <div class="user-avatar" id="user-avatar-text">BC</div>
+                <div class="user-meta">
+                    <span class="user-name" id="user-display-name">Bonda Charan</span>
+                    <span class="user-role">CPC Trainee</span>
+                </div>
+                <button id="logout-btn" class="btn btn-logout" title="Sign Out"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD MAIN WRAPPER -->
+    <main class="dashboard-wrapper">
+        <div class="container dashboard-container">
+            
+            <!-- SIDEBAR TABS -->
+            <aside class="dashboard-sidebar">
+                <div class="sidebar-user-card">
+                    <div class="avatar-large" id="avatar-large-text">BC</div>
+                    <h3 id="sidebar-user-name">Bonda Charan</h3>
+                    <p class="user-email" id="sidebar-user-email">bonda.charan@gmail.com</p>
+                    <span class="badge badge-success"><i class="fas fa-check-circle"></i> Active CPC Enrollee</span>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-tab="tab-overview">
+                        <i class="fas fa-th-large"></i> Overview
+                    </button>
+                    <button class="nav-item" data-tab="tab-courses">
+                        <i class="fas fa-book-medical"></i> My Courses <span class="badge-count">3</span>
+                    </button>
+                    <button class="nav-item" data-tab="tab-exams">
+                        <i class="fas fa-file-signature"></i> Mock Exams & Quizzes
+                    </button>
+                    <button class="nav-item" data-tab="tab-translation">
+                        <i class="fas fa-language"></i> Code Translation Tools
+                    </button>
+                    <button class="nav-item" data-tab="tab-certificates">
+                        <i class="fas fa-award"></i> Certificates
+                    </button>
+                    <button class="nav-item" data-tab="tab-settings">
+                        <i class="fas fa-sliders-h"></i> Profile Settings
+                    </button>
+                </nav>
+
+                <div class="sidebar-support-box">
+                    <i class="fas fa-headset support-icon"></i>
+                    <h4>Need Coding Help?</h4>
+                    <p>Ask MedCode AI assistant or reach out to your certified mentor.</p>
+                    <a href="contact.html" class="btn btn-sm btn-outline">Contact Instructor</a>
+                </div>
+            </aside>
+
+            <!-- DASHBOARD CONTENT AREA -->
+            <section class="dashboard-content">
+
+                <!-- WELCOME BANNER -->
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2>Welcome back, <span id="welcome-name">Bonda Charan</span>! 👋</h2>
+                        <p>Track your medical coding course progress, take practice tests, and access HIPAA compliance materials.</p>
+                    </div>
+                    <div class="welcome-action">
+                        <a href="#tab-courses" class="btn btn-light" id="quick-continue-btn"><i class="fas fa-play"></i> Resume CPC Course</a>
+                    </div>
+                </div>
+
+                <!-- OVERVIEW TAB CONTENT -->
+                <div class="tab-pane active" id="tab-overview">
+                    
+                    <!-- STATS CARDS -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon icon-blue"><i class="fas fa-book-open"></i></div>
+                            <div class="stat-info">
+                                <h3>3</h3>
+                                <p>Enrolled Courses</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon icon-green"><i class="fas fa-spinner"></i></div>
+                            <div class="stat-info">
+                                <h3>78%</h3>
+                                <p>Overall Progress</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon icon-orange"><i class="fas fa-chart-bar"></i></div>
+                            <div class="stat-info">
+                                <h3>92%</h3>
+                                <p>Avg. Exam Score</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon icon-purple"><i class="fas fa-clock"></i></div>
+                            <div class="stat-info">
+                                <h3>145 hrs</h3>
+                                <p>Learning Time</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TWO COLUMN SECTION -->
+                    <div class="dashboard-grid-2">
+
+                        <!-- ACTIVE COURSES LIST -->
+                        <div class="dash-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-graduation-cap"></i> Current Learning Paths</h3>
+                                <a href="#" class="view-all-link" id="goto-courses-link">View All</a>
+                            </div>
+                            <div class="course-list">
+                                <div class="course-item">
+                                    <div class="course-badge cpc"><i class="fas fa-file-medical"></i></div>
+                                    <div class="course-details">
+                                        <h4>CPC Certified Professional Coder Exam Prep</h4>
+                                        <p>ICD-10-CM, CPT & HCPCS Level II Guidelines</p>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar" style="width: 85%;"></div>
+                                        </div>
+                                        <span class="progress-label">85% Completed • Next: Evaluation & Management (E/M)</span>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-primary">Continue</a>
+                                </div>
+
+                                <div class="course-item">
+                                    <div class="course-badge anatomy"><i class="fas fa-notes-medical"></i></div>
+                                    <div class="course-details">
+                                        <h4>Medical Terminology & Human Anatomy</h4>
+                                        <p>Comprehensive Organ System & Pathophysiology Coding</p>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar bg-success" style="width: 100%;"></div>
+                                        </div>
+                                        <span class="progress-label text-success">100% Completed • Certificate Earned</span>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-success"><i class="fas fa-check"></i> Passed</a>
+                                </div>
+
+                                <div class="course-item">
+                                    <div class="course-badge inpatient"><i class="fas fa-hospital-user"></i></div>
+                                    <div class="course-details">
+                                        <h4>Advanced Outpatient & Inpatient Coding</h4>
+                                        <p>DRG Assignment, PCS Codes & Revenue Cycle Management</p>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar bg-warning" style="width: 40%;"></div>
+                                        </div>
+                                        <span class="progress-label">40% Completed • Next: Surgical Modifiers</span>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-primary">Resume</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UPCOMING SCHEDULE & QUICK EXAMS -->
+                        <div class="dash-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-calendar-alt"></i> Live Schedule & Practice</h3>
+                            </div>
+                            <div class="timeline-list">
+                                <div class="timeline-item">
+                                    <div class="time-badge">TODAY</div>
+                                    <div class="timeline-content">
+                                        <h4>Live Coding Workshop: CPT Surgical Modifiers</h4>
+                                        <p><i class="far fa-clock"></i> 5:00 PM - 6:30 PM IST • Instructor: Dr. Rajesh Kumar</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="time-badge bg-info">OCT 10</div>
+                                    <div class="timeline-content">
+                                        <h4>CPC Mock Exam #4 (150 Questions)</h4>
+                                        <p><i class="far fa-clock"></i> 10:00 AM IST • Timed 4-Hour Simulator</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="time-badge bg-purple">OCT 14</div>
+                                    <div class="timeline-content">
+                                        <h4>HIPAA Compliance & Billing Audit Seminar</h4>
+                                        <p><i class="far fa-clock"></i> 2:00 PM IST • Q&A Session</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quick-tools-box">
+                                <h4><i class="fas fa-bolt"></i> Quick Tools</h4>
+                                <div class="tool-buttons">
+                                    <a href="hospital-translations.html" class="tool-btn"><i class="fas fa-file-export"></i> Medical Code Translator</a>
+                                    <a href="medical-file-translation.html" class="tool-btn"><i class="fas fa-file-medical-alt"></i> File Summary Tool</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- MY COURSES TAB -->
+                <div class="tab-pane" id="tab-courses">
+                    <div class="dash-card">
+                        <div class="card-header">
+                            <h3>My Enrolled Medical Coding Courses</h3>
+                            <div class="search-wrap">
+                                <input type="text" id="course-search" placeholder="Search modules...">
+                            </div>
+                        </div>
+                        <div class="courses-grid">
+                            <div class="course-card-full">
+                                <div class="card-tag">CPC Certification</div>
+                                <h3>CPC Exam Preparation 2026</h3>
+                                <p>Master ICD-10-CM, CPT surgery codes, evaluation and management, and HCPCS Level II with real-world chart coding exercises.</p>
+                                <div class="meta-row">
+                                    <span><i class="fas fa-layer-group"></i> 24 Modules</span>
+                                    <span><i class="fas fa-user-clock"></i> 80 Hours</span>
+                                </div>
+                                <div class="progress-bar-wrap mt-2">
+                                    <div class="progress-bar" style="width: 85%;"></div>
+                                </div>
+                                <div class="card-footer-row">
+                                    <span>85% Completed</span>
+                                    <button class="btn btn-sm btn-primary">Open Modules</button>
+                                </div>
+                            </div>
+
+                            <div class="course-card-full">
+                                <div class="card-tag bg-green">Anatomy & Terms</div>
+                                <h3>Medical Terminology & Pathophysiology</h3>
+                                <p>In-depth breakdown of medical prefixes, suffixes, root terms, organ systems, and diagnostic terminology required for CPC exams.</p>
+                                <div class="meta-row">
+                                    <span><i class="fas fa-layer-group"></i> 16 Modules</span>
+                                    <span><i class="fas fa-user-clock"></i> 40 Hours</span>
+                                </div>
+                                <div class="progress-bar-wrap mt-2">
+                                    <div class="progress-bar bg-success" style="width: 100%;"></div>
+                                </div>
+                                <div class="card-footer-row">
+                                    <span class="text-success">100% Completed</span>
+                                    <button class="btn btn-sm btn-success"><i class="fas fa-certificate"></i> View Certificate</button>
+                                </div>
+                            </div>
+
+                            <div class="course-card-full">
+                                <div class="card-tag bg-orange">Inpatient Coding</div>
+                                <h3>Advanced Outpatient & Hospital Billing</h3>
+                                <p>Learn ICD-10-PCS inpatient procedural coding, MS-DRG grouping, UB-04 billing forms, and hospital revenue cycle management.</p>
+                                <div class="meta-row">
+                                    <span><i class="fas fa-layer-group"></i> 18 Modules</span>
+                                    <span><i class="fas fa-user-clock"></i> 60 Hours</span>
+                                </div>
+                                <div class="progress-bar-wrap mt-2">
+                                    <div class="progress-bar bg-warning" style="width: 40%;"></div>
+                                </div>
+                                <div class="card-footer-row">
+                                    <span>40% Completed</span>
+                                    <button class="btn btn-sm btn-primary">Continue</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MOCK EXAMS TAB -->
+                <div class="tab-pane" id="tab-exams">
+                    <div class="dash-card">
+                        <div class="card-header">
+                            <h3>CPC Mock Exams & Quizzes</h3>
+                            <button class="btn btn-sm btn-primary" id="start-new-quiz-btn"><i class="fas fa-play-circle"></i> Start Quick Quiz</button>
+                        </div>
+                        <div class="exam-table-wrap">
+                            <table class="exam-table">
+                                <thead>
+                                    <tr>
+                                        <th>Exam Name</th>
+                                        <th>Questions</th>
+                                        <th>Time Limit</th>
+                                        <th>Last Score</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>ICD-10-CM General Coding Quiz</strong></td>
+                                        <td>25 Questions</td>
+                                        <td>30 Mins</td>
+                                        <td><span class="score-badge pass">96/100</span></td>
+                                        <td><span class="status-badge complete">Passed</span></td>
+                                        <td><button class="btn btn-xs btn-outline">Retake</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>CPT Evaluation & Management (E/M) Mock</strong></td>
+                                        <td>50 Questions</td>
+                                        <td>60 Mins</td>
+                                        <td><span class="score-badge pass">88/100</span></td>
+                                        <td><span class="status-badge complete">Passed</span></td>
+                                        <td><button class="btn btn-xs btn-outline">Retake</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Full CPC AAPC Pattern Simulator #4</strong></td>
+                                        <td>100 Questions</td>
+                                        <td>180 Mins</td>
+                                        <td><span class="score-badge pending">Not Taken</span></td>
+                                        <td><span class="status-badge ready">Ready</span></td>
+                                        <td><button class="btn btn-xs btn-primary">Start Exam</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>HCPCS Level II Modifiers & Supplies</strong></td>
+                                        <td>30 Questions</td>
+                                        <td>45 Mins</td>
+                                        <td><span class="score-badge pass">92/100</span></td>
+                                        <td><span class="status-badge complete">Passed</span></td>
+                                        <td><button class="btn btn-xs btn-outline">Retake</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CODE TRANSLATION TOOLS TAB -->
+                <div class="tab-pane" id="tab-translation">
+                    <div class="dash-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-language"></i> Hospital Code & Record Translation</h3>
+                        </div>
+                        <p class="mb-3">Prepare medical summaries and translate coding documents for seamless hospital-to-hospital transfers.</p>
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <i class="fas fa-hospital-symbol tool-icon"></i>
+                                <h4>Hospital Transfer Summaries</h4>
+                                <p>Translate patient discharge notes, history, and treatment plans between standard coding conventions.</p>
+                                <a href="hospital-translations.html" class="btn btn-sm btn-primary">Open Translator</a>
+                            </div>
+                            <div class="tool-card">
+                                <i class="fas fa-file-pdf tool-icon icon-green"></i>
+                                <h4>Medical Document Converter</h4>
+                                <p>Extract ICD-10 and CPT codes from scanned clinical charts and imaging summaries.</p>
+                                <a href="medical-file-translation.html" class="btn btn-sm btn-primary">Open Converter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CERTIFICATES TAB -->
+                <div class="tab-pane" id="tab-certificates">
+                    <div class="dash-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-award"></i> Earned Certificates</h3>
+                        </div>
+                        <div class="cert-grid">
+                            <div class="cert-card">
+                                <div class="cert-badge"><i class="fas fa-medal"></i></div>
+                                <h4>Certificate of Completion</h4>
+                                <p class="cert-title">Medical Terminology & Anatomy for Coders</p>
+                                <p class="cert-date">Issued on: August 15, 2026</p>
+                                <span class="cert-id">Credential ID: MC-2026-88412</span>
+                                <button class="btn btn-sm btn-outline mt-2"><i class="fas fa-download"></i> Download PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE SETTINGS TAB -->
+                <div class="tab-pane" id="tab-settings">
+                    <div class="dash-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user-cog"></i> Profile Settings</h3>
+                        </div>
+                        <form id="settings-form" class="settings-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-name">Full Name</label>
+                                    <input type="text" id="set-name" value="Bonda Charan">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-email">Email Address</label>
+                                    <input type="email" id="set-email" value="bonda.charan@gmail.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-phone">Phone Number</label>
+                                    <input type="text" id="set-phone" value="+91 8332323815">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-target">CPC Exam Target Date</label>
+                                    <input type="date" id="set-target" value="2026-11-15">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Profile Changes</button>
+                        </form>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 MedCode Medical Coding Services. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="dashboard.js"></script>
+    <script src="chatbot.js" defer></script>
+</body>
+</html>

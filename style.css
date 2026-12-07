@@ -753,6 +753,66 @@ ul {
     border-color: var(--primary-color);
 }
 
+.contact-status {
+    display: none;
+    min-height: 0;
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: 8px;
+    padding: 13px 16px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.contact-status.show {
+    display: flex;
+    align-items: center;
+    animation: statusFadeIn 0.3s ease forwards;
+}
+
+@keyframes statusFadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.contact-status.loading {
+    border: 1px solid #bae6fd;
+    background: #f0f9ff;
+    color: #0369a1;
+    font-weight: 500;
+}
+
+.contact-status.success {
+    border: 1px solid #a7d8c1;
+    background: #edf9f2;
+    color: #17663e;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(42, 157, 103, 0.1);
+}
+
+.contact-status.success::before {
+    content: '\2713';
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin-right: 10px;
+    place-items: center;
+    border-radius: 50%;
+    background: #2a9d67;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.contact-status.error {
+    border: 1px solid #ffc5bd;
+    background: #fff3f1;
+    color: #c44232;
+    font-weight: 500;
+}
+
 /* ================= FOOTER ================= */
 .footer {
     background-color: var(--dark-color);

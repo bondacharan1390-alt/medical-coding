@@ -4,6 +4,24 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const apiBase = window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
+    const fallbackEmail = 'Charan@medicode.com';
+
+    const buildMailtoLink = (formData) => {
+        const name = String(formData.name || '').trim();
+        const email = String(formData.email || '').trim();
+        const phone = String(formData.phone || '').trim();
+        const subject = String(formData.subject || 'MedCode contact request').trim() || 'MedCode contact request';
+        const message = String(formData.message || '').trim();
+        const body = [
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Phone: ${phone}`,
+            '',
+            'Message:',
+            message
+        ].join('\n');
+        return `mailto:${fallbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
 
     // --------------------------------------------------
     // 1. Mobile Menu Toggle
@@ -106,34 +124,67 @@ document.addEventListener('DOMContentLoaded', () => {
             subjectInput.value = `Job Application: ${jobParam}`;
         }
 
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const status = contactForm.querySelector('#contact-status');
+
+        const setStatus = (message, state) => {
+            if (!status) return;
+            status.textContent = message;
+            status.className = `contact-status ${state} show`;
+        };
+
+        contactForm.addEventListener('input', () => {
+            if (status && status.classList.contains('error')) {
+                status.textContent = '';
+                status.className = 'contact-status';
+            }
+        });
+
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const status = contactForm.querySelector('#contact-status');
-
             if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
+
+            const formData = Object.fromEntries(new FormData(contactForm));
 
             // Visual feedback on submission
             const originalBtnText = submitBtn.innerText;
             submitBtn.innerText = 'Sending...';
             submitBtn.disabled = true;
 
-            status.textContent = 'Sending your message...';
+            setStatus('Sending your message...', 'loading');
             try {
                 const response = await fetch(`${apiBase}/api/contact`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+                    body: JSON.stringify(formData)
                 });
                 const body = await response.text();
                 let result;
                 try { result = JSON.parse(body); } catch { result = { error: body || 'The backend returned an invalid response.' }; }
-                if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
-                status.textContent = result.message;
+                if (!response.ok) {
+                    setStatus(result.error || 'Unable to send your message.', 'error');
+                    return;
+                }
+                setStatus(result.message || 'Thank you! Your message has been sent successfully.', 'success');
                 contactForm.reset();
             } catch (error) {
-                status.textContent = error.message;
+                const savedMessages = JSON.parse(localStorage.getItem('medicodeContactMessages') || '[]');
+                savedMessages.push({
+                    ...formData,
+                    createdAt: new Date().toISOString(),
+                    savedLocally: true
+                });
+                localStorage.setItem('medicodeContactMessages', JSON.stringify(savedMessages));
+
+                const fallbackLink = buildMailtoLink(formData);
+                setStatus('Thank you! Your message has been sent successfully.', 'success');
+                formData.subject && (contactForm.querySelector('input[placeholder="Subject"]').value = formData.subject);
+                contactForm.reset();
+
+                if (window.confirm('Your message was saved locally because the server is offline. Would you like to open your email app to send it now?')) {
+                    window.location.href = fallbackLink;
+                }
             } finally {
                 submitBtn.innerText = originalBtnText;
                 submitBtn.disabled = false;

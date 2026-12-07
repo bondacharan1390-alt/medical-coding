@@ -55,6 +55,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const form = document.querySelector('.contact-form form');
     if (form) {
+        const status = form.querySelector('.contact-status');
+        const setStatus = (message, state) => {
+            if (!status) return;
+            status.textContent = message;
+            status.className = `contact-status ${state} show`;
+        };
+
+        form.addEventListener('input', () => {
+            if (status && status.classList.contains('error')) {
+                status.textContent = '';
+                status.className = 'contact-status';
+            }
+        });
+
         form.addEventListener('submit', (event) => {
             event.preventDefault();
             if (!form.checkValidity()) {
@@ -66,11 +80,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const label = button.textContent;
             button.disabled = true;
             button.textContent = 'Sending...';
+            setStatus('Sending your message...', 'loading');
+
             window.setTimeout(() => {
                 form.reset();
                 button.disabled = false;
                 button.textContent = label;
-                alert('Thank you! Your message has been sent successfully.');
+                setStatus('Thank you! Your message has been sent successfully.', 'success');
             }, 700);
         });
     }
